@@ -1,0 +1,30 @@
+[
+  {
+    "namespace": "browseZen",
+    "functions": [
+      { "name": "getState", "type": "function", "async": true, "parameters": [] },
+      { "name": "reconnect", "type": "function", "async": true, "parameters": [] },
+      { "name": "showTab", "type": "function", "async": true, "parameters": [{ "name": "tabId", "type": "integer" }] },
+      { "name": "takeBack", "type": "function", "async": true, "parameters": [{ "name": "tabId", "type": "integer" }] },
+      {
+        "name": "setSpace",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "id", "type": "integer" },
+          { "name": "on", "type": "boolean" }
+        ]
+      },
+      {
+        "name": "setSetting",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "name", "type": "string", "enum": ["mute", "notify"] },
+          { "name": "on", "type": "boolean" }
+        ]
+      }
+    ],
+    "events": [{ "name": "onChanged", "type": "function", "parameters": [] }]
+  }
+]

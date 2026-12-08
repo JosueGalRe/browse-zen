@@ -1,0 +1,64 @@
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  .tabbrowser-tab .tab-icon-stack::after {
+    content: "";
+    grid-area: 1 / 1;
+    place-self: end start;
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    margin: 0 0 -4px 8px;
+    border-radius: 3px;
+    background: url("icons/logo.svg") center / contain;
+    box-shadow: 0 0 0 1.5px var(--browse-agent, #7a7a7a);
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.3;
+    transition: opacity 0.25s ease, scale 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .tabbrowser-tab[browse-agent] .tab-icon-stack::after {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .tabbrowser-tab[browse-agent="wait"] {
+    --browse-agent: #4c8dff;
+  }
+
+  .tabbrowser-tab[browse-agent="busy"] {
+    --browse-agent: #f5a524;
+
+    .tab-icon-stack::after {
+      animation: browse-agent-busy 0.7s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes browse-agent-busy {
+    to {
+      scale: 1.2;
+    }
+  }
+
+  @media (prefers-reduced-motion) {
+    .tabbrowser-tab .tab-icon-stack::after {
+      animation: none !important;
+      transition: none;
+    }
+  }
+
+  #remote-control-icon {
+    list-style-image: url("icons/logo.svg") !important;
+  }
+
+  /* Firefox shows its remote control warning in every tab: keep it for the ones an agent uses. */
+  :root[remotecontrol]:not(:has(.tabbrowser-tab[browse-agent][selected])) {
+    #remote-control-box {
+      visibility: collapse !important;
+      width: 0 !important;
+    }
+
+    #urlbar > .urlbar-background {
+      background-image: none !important;
+    }
+  }
+}

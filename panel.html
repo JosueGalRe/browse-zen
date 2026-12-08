@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>browse</title>
+    <link rel="stylesheet" href="panel.css" />
+    <script src="panel.js" defer></script>
+  </head>
+  <body>
+    <header><img src="icons/logo.svg" width="24" height="24" alt="" /><h1>browse</h1></header>
+
+    <section id="status" class="card" aria-live="polite">
+      <span class="dot"></span>
+      <div>
+        <h2></h2>
+        <p></p>
+      </div>
+      <button id="reconnect" type="button" hidden>Reconnect</button>
+    </section>
+
+    <section>
+      <h2>Agent tabs</h2>
+      <div class="card list">
+        <p id="empty">No agent is using a tab yet.</p>
+        <ul id="tabs"></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Spaces</h2>
+      <div id="spaces" class="card list"></div>
+    </section>
+
+    <section>
+      <h2>Settings</h2>
+      <div id="settings" class="card list">
+        <label>
+          <span>Mute agent tabs<small>Nothing plays from a tab an agent opened.</small></span>
+          <input type="checkbox" role="switch" name="mute" />
+        </label>
+        <label>
+          <span>Notify me on every handoff<small>A system notification as well as the card on the page.</small></span>
+          <input type="checkbox" role="switch" name="notify" />
+        </label>
+      </div>
+    </section>
+
+    <template id="space">
+      <label>
+        <span><span class="name"></span><small></small></span>
+        <input type="checkbox" role="switch" />
+      </label>
+    </template>
+
+    <template id="tab">
+      <li>
+        <button class="show" type="button"><span class="dot"></span><span class="title"></span><small></small></button>
+        <button class="take" type="button">Take back</button>
+      </li>
+    </template>
+  </body>
+</html>
