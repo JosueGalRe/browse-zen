@@ -59,17 +59,6 @@ Then ask your agent: *"In Zen, open news.ycombinator.com and tell me the top sto
 
 ## How it works
 
-```mermaid
-flowchart LR
-  agent["Your agent"] -- MCP --> browse
-  browse -- WebDriver BiDi --> home
-  browse -- WebDriver BiDi --> work
-  subgraph zen["Zen + this extension"]
-    home["Home"]
-    work["Work"]
-  end
-```
-
 browse does the work: it's the program your agent talks to. You don't need its Chrome extension, and any agent that browse supports will do.
 
 browse can also drive Zen on its own, through Firefox's remote control. This extension changes how that feels:
