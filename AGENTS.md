@@ -31,4 +31,4 @@ Cases that have broken before:
 1. Raise `version` in `manifest.json`.
 2. `zip -qrFS browse-zen.xpi *.js *.mjs *.css *.html *.json icons`
 3. Commit, push, and `gh release create v<version> browse-zen.xpi`.
-4. Bryan installs it: `about:addons`, gear menu, *Install Add-on From File*.
+4. The user installs it: `about:addons`, gear menu, *Install Add-on From File*.

@@ -1,24 +1,95 @@
-# browse for Zen
+<p align="center">
+  <img src="icons/logo.svg" width="96" alt="">
+</p>
 
-Lets AI agents use [Zen](https://zen-browser.app) through [browse](https://github.com/anomalyco/browse), with your own accounts and without restarting the browser.
+<h1 align="center">browse for Zen</h1>
 
-- **Background tabs.** Agents work in their own tabs, which stay awake while you use others.
-- **Spaces.** Each Space with a container is a separate browser to browse, with its own accounts: `Zen Work` for a Space called Work. You turn each one on in the panel. The Space of the `Personal` container is always on.
-- **Panel.** The toolbar button shows which tabs agents use. *Take back* takes one away without closing it.
-- **Handoffs.** A notification when an agent needs you.
+<p align="center">
+  Let your AI agents use <a href="https://zen-browser.app">Zen</a>, one Space at a time, while you keep browsing.
+</p>
 
-## Security
+<p align="center">
+  <a href="https://github.com/JosueGalRe/browse-zen/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JosueGalRe/browse-zen?label=release&color=f5a524"></a>
+  <img alt="Zen Twilight" src="https://img.shields.io/badge/Zen-Twilight-f76f53">
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white">
+  <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-lightgrey">
+</p>
 
-While Zen is open, any program on this computer can control the Spaces you turn on: the ports (9222, and 9300 plus the container's number) ask for no password. They only listen on this computer, and web pages can't reach them.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
+    <img src="docs/images/hero-light.webp" width="860" alt="Zen showing an article while agents work in two other tabs, marked with the browse logo: orange while working, blue while waiting for you. Next to it, the panel lists the agents' tabs, the Spaces they can use and two settings.">
+  </picture>
+</p>
+
+[browse](https://github.com/anomalyco/browse) gives agents like OpenCode, Claude Code and Codex a real browser: your logins, your tabs, your extensions. This extension makes Zen one of the browsers they can use.
+
+## What you get
+
+- **They work behind you.** Agents open their own tabs in the background. Those stay awake, and your page stays where it is.
+- **A Space is a wall.** Agents only reach the Spaces you turn on, each with its own accounts. Several agents can work in different Spaces at once.
+- **You can tell which tabs are theirs.** They carry the browse logo: orange while the agent works, blue when it waits for you, grey when idle.
+- **You can take one back.** *Take back* in the panel takes a tab from the agent without closing it.
+- **They call you when it's your turn.** For a login or a captcha you get a notification. Click it, do your part and press *Continue*.
+
+## Which Space?
+
+Name it when you ask:
+
+| You say | The agent works in |
+| --- | --- |
+| *"In Zen, find me a flight to Lisbon"* | the Space with your `Personal` container, which is always on |
+| *"In Zen Work, check my pull requests"* | the Space called Work, with the accounts of its own container |
 
 ## Install
 
-You need macOS, browse in `~/.local/bin`, and a container called `Personal`. Tested with Zen Twilight 1.26 and browse 0.3.1.
+You need macOS. Tested with Zen Twilight 1.26 and browse 0.3.1.
 
-1. In `about:config`, set `xpinstall.signatures.required` to `false` and `extensions.experiments.enabled` to `true`.
-2. Download `browse-zen.xpi` from [Releases](../../releases).
-3. In `about:addons`, open the gear menu and choose *Install Add-on From File*.
+1. **Install browse**, which also adds it to your agents:
 
-After an update, agents can use Zen again in about 20 seconds.
+   ```sh
+   curl -fsSL https://opencode.ai/browse/install | bash
+   ```
 
-The logo is [browse](https://github.com/anomalyco/browse)'s, under the MIT License.
+2. **Let Zen install it.** In `about:config`, set `xpinstall.signatures.required` to `false` and `extensions.experiments.enabled` to `true`.
+3. **Give your Space a container.** Add one called `Personal` in `about:preferences#containers`, then right-click the Space, choose *Set Profile* and pick it. Do the same for each Space you want agents to use, with any name.
+4. **Install the extension.** Download `browse-zen.xpi` from the [latest release](https://github.com/JosueGalRe/browse-zen/releases/latest). In `about:addons`, open the gear menu and choose *Install Add-on From File*.
+
+Then ask your agent: *"In Zen, open news.ycombinator.com and tell me the top story."*
+
+## How it works
+
+```mermaid
+flowchart LR
+  agent["Your agent"] -- MCP --> browse
+  browse -- WebDriver BiDi --> home
+  browse -- WebDriver BiDi --> work
+  subgraph zen["Zen + this extension"]
+    home["Home"]
+    work["Work"]
+  end
+```
+
+browse does the work: it's the program your agent talks to. You don't need its Chrome extension, and any agent that browse supports will do.
+
+browse can also drive Zen on its own, through Firefox's remote control. This extension changes how that feels:
+
+| | browse alone | With this extension |
+| --- | --- | --- |
+| To connect | Zen restarts | Nothing to restart |
+| Agents reach | every container | only the Spaces you turn on |
+| Tabs in the background | asleep | awake |
+| When you switch Spaces | the agent loses its tab | it keeps working |
+
+## Before you install
+
+> [!WARNING]
+> While Zen is open, **any program on your computer can control the Spaces you turn on**, with the accounts signed in there. The ports have no password. They only listen on your computer, and web pages can't reach them.
+
+It changes parts of Zen that aren't meant for extensions, so a Zen update can break it.
+
+## License
+
+[MIT](LICENSE). The logo is [browse's](https://github.com/anomalyco/browse), also [MIT](icons/LICENSE).
+
+This is an unofficial project, not affiliated with OpenCode or Zen.
