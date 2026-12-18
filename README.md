@@ -27,6 +27,7 @@
 ## What you get
 
 - **They work behind you.** Agents open their own tabs in the background. Those stay awake, and your page stays where it is.
+- **They can use a separate window.** Ask the agent to open its task in a new window. It keeps the accounts of the Space you chose.
 - **A Space is a wall.** Agents only reach the Spaces you turn on, each with its own accounts. Several agents can work in different Spaces at once.
 - **You can tell which tabs are theirs.** They carry the browse logo: orange while the agent works, blue when it waits for you, grey when idle.
 - **You can take one back.** *Take back* in the panel takes a tab from the agent without closing it.
@@ -43,7 +44,7 @@ Name it when you ask:
 
 ## Install
 
-You need macOS. Tested with Zen Twilight 1.26 and browse 0.3.1.
+You need macOS. Tested with Zen Twilight 1.28t and browse 0.5.1.
 
 1. **Install browse**, which also adds it to your agents:
 
@@ -69,6 +70,8 @@ browse can also drive Zen on its own, through Firefox's remote control. This ext
 | Agents reach | every container | only the Spaces you turn on |
 | Tabs in the background | asleep | awake |
 | When you switch Spaces | the agent loses its tab | it keeps working |
+
+When an agent closes the last tab in its Space, browse may leave it on `about:blank` to keep the browser running. You can close the empty window.
 
 ## Before you install
 

@@ -18,11 +18,13 @@ Cases that have broken before:
 
 - Updating from the previous version once agents have used tabs: the old connection takes some 20 seconds to close.
 - An agent's tab in a Space that isn't on screen.
+- `newWindow` from a background Space, then `windowOf` and a tab in the same group. Check all three share a window and the Space's container. Repeat with `OPENCODE_BROWSER_AGENT_WINDOW=separate` on the relay and no `newWindow`.
 - Restarting Zen, and restarting the relay.
 
 ## Gotchas
 
 - `gBrowser.tabs` only has the Space on screen. `gZenWorkspaces.allStoredTabs` has them all.
+- Window numbers in `browse tabs` are local to each browser. To compare windows across Spaces, check Zen's window IDs and the tabs' `browsingContext.originAttributes.userContextId`.
 - A session whose container is `null` reaches every container.
 - RemoteAgent quits Zen when its port is taken.
 

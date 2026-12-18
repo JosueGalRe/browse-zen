@@ -12,6 +12,7 @@ const PREFS = {
 };
 const SETTINGS = "extensions.browse-zen.";
 
+const { AppInfo } = ChromeUtils.importESModule("chrome://remote/content/shared/AppInfo.sys.mjs");
 const { ContextualIdentityService } = ChromeUtils.importESModule("moz-src:///toolkit/components/contextualidentity/ContextualIdentityService.sys.mjs");
 const { error } = ChromeUtils.importESModule("chrome://remote/content/shared/webdriver/Errors.sys.mjs");
 const { ExtensionParent } = ChromeUtils.importESModule("resource://gre/modules/ExtensionParent.sys.mjs");
@@ -88,6 +89,20 @@ async function addTabInSpace(options) {
   const tab = await addTab.call(TabManager, options);
   moveToSpace(tab);
   return tab;
+}
+
+const { openBrowserWindow } = windowManager;
+function openZenWindow(options) {
+  if (!options?.userContextId || AppInfo.name !== "Zen" || Object.hasOwn(AppInfo, "name")) {
+    return openBrowserWindow.call(this, options);
+  }
+  // WindowManager checks the literal name before its first await. Restore the shared proxy immediately.
+  AppInfo.name = "Firefox";
+  try {
+    return openBrowserWindow.call(this, options);
+  } finally {
+    delete AppInfo.name;
+  }
 }
 
 function setMuted(tab, on) {
@@ -419,6 +434,7 @@ this.browseZen = class extends ExtensionAPI {
     WebDriverSession.prototype.execute = executeShown;
     TabManager.addTab = addTabInSpace;
     TabManager.getTabsForWindow = getTabsInAllSpaces;
+    windowManager.openBrowserWindow = openZenWindow;
     trackers.forEach(({ tracker, stopLast }) => (tracker.stopTracking = stopLast));
     input.prototype.performActions = performActionsFocused;
 
@@ -474,6 +490,7 @@ this.browseZen = class extends ExtensionAPI {
     WebDriverSession.prototype.execute = execute;
     delete TabManager.addTab;
     delete TabManager.getTabsForWindow;
+    delete windowManager.openBrowserWindow;
     trackers.forEach(({ tracker }) => delete tracker.stopTracking);
     input.prototype.performActions = performActions;
     delete UserContextManager.getUserContextIdsByName;
