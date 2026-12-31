@@ -18,6 +18,7 @@ Cases that have broken before:
 
 - Updating from the previous version once agents have used tabs: the old connection takes some 20 seconds to close.
 - An agent's tab in a Space that isn't on screen.
+- In a background tab, fill a field and click another. Check that `blur` and `change` fire once each. browse 0.5.4 handles focus over BiDi.
 - `newWindow` from a background Space, then `windowOf` and a tab in the same group. Check all three share a window and the Space's container. Repeat with `OPENCODE_BROWSER_AGENT_WINDOW=separate` on the relay and no `newWindow`.
 - Restarting Zen, and restarting the relay.
 
@@ -31,6 +32,6 @@ Cases that have broken before:
 ## Releasing
 
 1. Raise `version` in `manifest.json`.
-2. `zip -qrFS browse-zen.xpi *.js *.mjs *.css *.html *.json icons`
+2. `zip -qrFS browse-zen.xpi *.js *.css *.html *.json icons`
 3. Commit, push, and `gh release create v<version> browse-zen.xpi`.
 4. The user installs it: `about:addons`, gear menu, *Install Add-on From File*.

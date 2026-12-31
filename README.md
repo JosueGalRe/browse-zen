@@ -44,7 +44,7 @@ Name it when you ask:
 
 ## Install
 
-You need macOS. Tested with Zen Twilight 1.28t and browse 0.5.1.
+You need macOS. Use browse 0.5.4 or later for background form input. Tested with Zen Twilight 1.29t and browse 0.5.4.
 
 1. **Install browse**, which also adds it to your agents:
 

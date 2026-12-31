@@ -17,7 +17,6 @@ const { ContextualIdentityService } = ChromeUtils.importESModule("moz-src:///too
 const { error } = ChromeUtils.importESModule("chrome://remote/content/shared/webdriver/Errors.sys.mjs");
 const { ExtensionParent } = ChromeUtils.importESModule("resource://gre/modules/ExtensionParent.sys.mjs");
 const { HttpServer } = ChromeUtils.importESModule("chrome://remote/content/server/httpd.sys.mjs");
-const { input } = ChromeUtils.importESModule("chrome://remote/content/webdriver-bidi/modules/root/input.sys.mjs");
 const { NavigableManager } = ChromeUtils.importESModule("chrome://remote/content/shared/NavigableManager.sys.mjs");
 const { processCapabilities } = ChromeUtils.importESModule("chrome://remote/content/shared/webdriver/Capabilities.sys.mjs");
 const { registerProcessDataActor } = ChromeUtils.importESModule("chrome://remote/content/shared/webdriver/process-actors/WebDriverProcessDataParent.sys.mjs");
@@ -366,17 +365,6 @@ async function executeShown(module, command, params) {
   return result;
 }
 
-const { performActions } = input.prototype;
-async function performActionsFocused(params) {
-  const context = NavigableManager.getBrowsingContextById(params.context);
-  try {
-    await context.currentWindowGlobal.getActor("BrowseZen").sendQuery("arm");
-  } catch (e) {
-    console.error(e);
-  }
-  return performActions.call(this, params);
-}
-
 // RemoteAgent force-quits the browser when its port is taken, so check first.
 function portIsFree() {
   const socket = Cc["@mozilla.org/network/server-socket;1"].createInstance(Ci.nsIServerSocket);
@@ -436,15 +424,8 @@ this.browseZen = class extends ExtensionAPI {
     TabManager.getTabsForWindow = getTabsInAllSpaces;
     windowManager.openBrowserWindow = openZenWindow;
     trackers.forEach(({ tracker, stopLast }) => (tracker.stopTracking = stopLast));
-    input.prototype.performActions = performActionsFocused;
 
     resources.setSubstitution("browse-zen", this.extension.rootURI);
-    ChromeUtils.registerWindowActor("BrowseZen", {
-      child: { esModuleURI: "resource://browse-zen/focus.sys.mjs" },
-      allFrames: true,
-      // It has no parent side, so a web page has nothing to send to.
-      safeForUntrustedWebProcess: true,
-    });
     styles.loadAndRegisterSheet(STYLE, styles.USER_SHEET);
     Services.obs.addObserver(onRemoteChanged, "webdriver-session-changed");
     Services.obs.addObserver(onRemoteChanged, "remote-listening");
@@ -492,9 +473,7 @@ this.browseZen = class extends ExtensionAPI {
     delete TabManager.getTabsForWindow;
     delete windowManager.openBrowserWindow;
     trackers.forEach(({ tracker }) => delete tracker.stopTracking);
-    input.prototype.performActions = performActions;
     delete UserContextManager.getUserContextIdsByName;
-    ChromeUtils.unregisterWindowActor("BrowseZen");
     [...agentTabs.keys()].forEach(hideAgent);
     styles.unregisterSheet(STYLE, styles.USER_SHEET);
     resources.setSubstitution("browse-zen", null);
